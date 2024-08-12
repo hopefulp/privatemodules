@@ -1,0 +1,20 @@
+#%Module1.0
+
+set HOME $::env(HOME)
+
+source $HOME/privatemodules/mod_source
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to chem_mod"
+}
+
+module-whatis   "Paths to chem_mod"
+
+set chem_base $module_source/chem_mod
+
+append-path PYTHONPATH $chem_base
+append-path PATH $chem_base
+
+
+

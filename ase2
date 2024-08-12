@@ -1,0 +1,26 @@
+#%Module1.0
+
+#source mod_source
+set HOME /home/joonho
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to pyvasp"
+}
+
+module-whatis   "Paths to pyvasp"
+
+#setenv MPICH_HOME /opt/mpi/intel-12.1.6/openmpi-1.6.3
+#setenv PATH $MPICH_HOME/bin:$PATH
+#setenv MANPATH $MPICH_HOME/man:$MANPATH
+#setenv LD_LIBRARY_PATH $MPICH_HOME/lib:/usr/lib64:$MPICH_HOME/include:$LD_LIBRARY_PATH
+
+setenv ASE_DIR $HOME/.local/bin
+set ASE_DIR $HOME/.local/bin
+setenv PYASE $HOME/.local/lib/python2.7/site-packages
+set PYASE $HOME/.local/lib/python2.7/site-packages
+
+prepend-path PYTHONPATH $PYASE
+prepend-path PATH $ASE_DIR
+
+

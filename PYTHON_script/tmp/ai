@@ -1,0 +1,23 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to py_ai"
+}
+
+set pyai $module_source/py_ai
+
+prepend-path PYTHONPATH $pyai
+prepend-path PYTHONPATH $HOME/python_gl/tf_skim/tf_skim_gl/tf1
+prepend-path PYTHONPATH $HOME/python_gl/tf_skim/tf_skim_gl/tf2
+prepend-path PATH $pyai
+
+
+module-whatis   "set PATH and PYTHONPATH to $pyai
+                    AI-related python script and module: pyai_modini.py
+                "
+

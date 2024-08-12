@@ -1,0 +1,17 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to bin"
+}
+
+set bin    $module_source/bin
+append-path PATH $bin
+
+module-whatis   " set PATH to $bin
+                "
+

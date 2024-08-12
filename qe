@@ -1,0 +1,22 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+#source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to Quantum Essopreso"}
+
+module-whatis   "set PATH to $HOME/softwares/QE
+                 setenv PWGUI, GUIB                "
+
+set qe $HOME/softwares/QE
+set gui  $qe/pwgui/lib/app-pwgui
+set guib $qe/pwgui/lib/Guib-0.6
+
+append-path PATH $qe
+setenv PWGUI gui
+setenv GUIB  guib
+
+

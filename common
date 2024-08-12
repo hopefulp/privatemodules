@@ -1,0 +1,25 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to LAMPHET, amp"
+}
+
+set pycommon $module_source/pycommon
+set pypbs    $module_source/pypbs
+set myplot    $module_source/myplot
+prepend-path PATH $pycommon
+prepend-path PATH $pypbs
+prepend-path PATH $myplot
+prepend-path PYTHONPATH $pycommon
+prepend-path PYTHONPATH $pypbs
+prepend-path PYTHONPATH $myplot
+
+module-whatis   "set PATH and PYTHONPATH to $pycommon $pypbs
+                 set PATH to $pycommon $pypbs
+                "
+

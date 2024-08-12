@@ -1,0 +1,18 @@
+####%Module1.0
+
+source mod_source
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to pycommon"
+}
+
+module-whatis   "Paths to pycommon"
+
+setenv PYCOMMON_DIR $MODULE_SOURCE/pydraw_qcmo_gl
+set PYCOMMON_DIR $MODULE_SOURCE/pydraw_qcmo_gl
+
+append-path PYTHONPATH $PYCOMMON_DIR
+append-path PATH $PYCOMMON_DIR
+
+

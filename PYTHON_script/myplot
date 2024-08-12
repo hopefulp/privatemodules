@@ -1,0 +1,21 @@
+#%Module1.0
+
+set HOME $::env(HOME)
+
+source $HOME/privatemodules/mod_source
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to my_mplot"
+}
+
+set my_plot $module_source/myplot
+
+prepend-path PYTHONPATH $my_plot
+prepend-path PATH $my_plot
+
+
+module-whatis   "Paths to $my_plot
+                PYTHONPATH to $my_plot
+                    
+                "

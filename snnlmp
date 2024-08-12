@@ -1,0 +1,41 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to LAMPHET, amp"
+}
+
+set pylammps $module_source/pylmp
+set pypascal $module_source/pascal
+set pysnn    $module_source/pysnn
+setenv FF $HOME/research/Lammps/FF
+setenv ff $HOME/research/Lammps/ff
+
+### SimpleNN
+set snn             $HOME/pymod/SIMPLE-NN
+setenv snnsrc       $snn
+setenv pysnn        $pysnn
+setenv pylmp        $pylammps
+set lammps_src      $HOME/pymod/lammps/src
+setenv lmpsrc       $lammps_src
+setenv LMPSRC       $lammps_src
+
+#setenv ASE_LAMMPSRUN_COMMAND $ase_lmprun
+
+prepend-path PATH $pylammps
+prepend-path PATH $pypascal
+prepend-path PATH $lammps_src
+prepend-path PATH $pysnn
+prepend-path PYTHONPATH $pylammps
+prepend-path PYTHONPATH $pysnn
+prepend-path LD_LIBRARY_PATH $lammps_src
+
+
+module-whatis   "set PATH and PYTHONPATH to $pylammps, $lammps_src, $snn
+                 set PATH to $pypascal
+                "
+

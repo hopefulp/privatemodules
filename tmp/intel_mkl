@@ -1,0 +1,26 @@
+#%Module1.0
+
+set HOME $::env(HOME)
+set qchome $HOME/sciwares/QChem
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to Intel library"
+}
+
+set     i_root      $HOME/suite/intel
+setenv  I_ROOT      $i_root 
+
+set     mklroot     /opt/intel/composer_xe_2011_sp1.13.367/mkl
+puts stdout "source $i_root/Compiler/XE2011.13.367/bin/compilervars.sh intel64"
+puts stdout "$i_root/impi/5.1.3.223/linux/intel64/bin/mpivars.sh"
+puts stdout "source /opt/intel/composer_xe_2011_sp1.13.367/mkl/bin/mklvars.sh intel64"
+setenv  MKLROOT    $mklroot 
+
+module-whatis   "Paths to Intel Library
+        source compilervars.sh mklvars.sh
+        run mpivars.sh
+        setenv I_ROOT=$i_root MKLROOT=$mklroot
+        "
+
+

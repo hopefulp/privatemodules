@@ -1,0 +1,42 @@
+#%Module1.0
+
+set HOME $::env(HOME)
+set USER $::env(USER)
+set PWD  $::env(PWD)
+set qchome $HOME/sciwares/QChem
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to qchem"
+}
+
+module-whatis   "Paths to qchem"
+
+### openmpi
+set    mpich_home               $qchome/qcextlibs/openmpi
+setenv MPICH_HOME               $mpich_home
+prepend-path PATH               $mpich_home/bin
+prepend-path MANPATH            $mpich_home/man
+prepend-path LD_LIBBRARY_PATH   $mpich_home/lib:/usr/lib64:$mpich_home/include
+
+### qchem variables
+setenv QCHOME       $qchome
+setenv QC_EXT_LIBS  $qchome/qcextlibs
+setenv QCAUX        $qchome/qcaux
+setenv QCSCRATCH    /Data/scratch/$USER/QCSCR
+setenv QCLOCALSCR   /Data/scratch/$USER/QCLOC
+setenv QCPLATFORM   LINUX_Ix86_64
+setenv QCRSH        ssh
+setenv QCPARALLEL   TRUE
+
+set    qc           $qchome/qchem.5.1.gcc.pa
+setenv QC           $qc
+
+#exec /usr/bin/bash -c "source $qc/bin/qchem.setup.sh"
+puts stdout "source $qc/bin/qchem.setup.sh"
+
+chdir $qchome/qcextlibs
+puts stdout "./link.sh gcc_pa"
+
+chdir $PWD
+puts stdout "source_a"

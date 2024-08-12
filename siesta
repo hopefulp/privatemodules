@@ -1,0 +1,28 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+###set MODULE_SOURCE $::env(MODULE_SOURCE)
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to siesta"
+}
+
+
+### python module
+set pysiesta            $module_source/pysiesta
+prepend-path PATH       $pysiesta
+prepend-path PYTHONPATH $pysiesta
+setenv PSF              $pysiesta/psf
+setenv FDF              $pysiesta/fdf
+
+set siesta_home         $HOME/sciwares/siesta
+setenv SIESTA_HOME      $siesta_home
+
+
+module-whatis   "set PATH and PYTHONPATH to $pysiesta and SIESTA_HOME
+                "
+

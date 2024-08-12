@@ -1,0 +1,34 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+###set MODULE_SOURCE $::env(MODULE_SOURCE)
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to OORINano, amp"
+}
+
+
+### ASE 
+set aseoori    $module_source/pyaseoori
+prepend-path PATH $aseoori
+prepend-path PYTHONPATH $aseoori
+
+### OORINano locates $HOME/pymod/
+set pymod $HOME/pymod
+set oorihome $pymod/oorinano
+set ooriscript $oorihome/scripts
+setenv OORIHOME $oorihome
+prepend-path PYTHONPATH $pymod
+prepend-path PYTHONPATH $ooriscript
+prepend-path PATH $ooriscript
+
+set thermo $module_source/thermodyn
+prepend-path PATH $thermo
+prepend-path PYTHONPATH $thermo
+module-whatis   "set PATH and PYTHONPATH to $ooriscript 
+                "
+

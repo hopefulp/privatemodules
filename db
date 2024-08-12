@@ -1,0 +1,22 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+#source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to DataBase"}
+
+module-whatis   "set PATH to $HOME/sandbox/DB
+                 setenv PATH, PYTHONPATH                "
+
+set db   $HOME/sandbox/DB
+set na   $HOME/sandbox/NA_dyn
+
+append-path PATH $db
+append-path PYTHONPATH $db
+append-path PATH $na
+append-path PYTHONPATH $na
+
+

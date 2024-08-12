@@ -1,0 +1,24 @@
+#%Module1.0
+
+set HOME $::env(HOME)
+
+source $HOME/privatemodules/mod_source
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to pyqchem"
+}
+
+module-whatis   "Paths to pyqchem|py_qcmo"
+
+set pyqchem_home $module_source/pyqchem
+set qcmo      $module_source/qcmo
+
+append-path PYTHONPATH $pyqchem_home
+append-path PYTHONPATH $qcmo
+
+append-path PATH $pyqchem_home
+append-path PATH $qcmo
+
+
+

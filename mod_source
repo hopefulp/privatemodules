@@ -1,0 +1,13 @@
+### declare global variable
+global version module_source module_homes 
+
+### get $HOME in shell as variable HOME here
+set HOME $::env(HOME) 
+
+### library
+set     module_source $HOME/sandbox
+set     module_home  $HOME/privatemodules
+
+setenv  MODULE_SOURCE $HOME/sandbox
+setenv  MODULE_HOME  $HOME/privatemodules
+

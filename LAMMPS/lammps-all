@@ -1,0 +1,45 @@
+#%Module1.0
+
+set HOME $::env(HOME)       ;# get $HOME in shell as variable HOME here
+
+source $HOME/privatemodules/mod_source   ;# get variables: module_source, module_home
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to LAMPHET, pylammps"
+}
+
+### LAMMPS PYTHON DIRS
+set pylammps $module_source/pylmp
+set pypascal $module_source/pascal
+setenv FF $HOME/Research/Lammps/FF
+setenv ff $HOME/Research/Lammps/ff
+
+### KIM
+set lmp_kim $HOME/sciwares/LAMKIM
+setenv LAMKIM $lmp_kim
+puts stdout "source $lmp_kim/lib/kim/installed-kim-api/bin/kim-api-activate"
+prepend-path PATH $lmp_kim/src
+
+### LAMPHET
+set lamphet         $HOME/sciwares/LAMPHET
+setenv LAMPHET      $lamphet
+setenv PROPhet_DIR  $lamphet/PROPhet/src
+set lammps_dir      $lamphet/lammps/src
+setenv LAMMPS_DIR   $lammps_dir
+
+set ase_lmprun  "/opt/intel/compilers_and_libraries_2019.3.199/linux/mpi/intel64/bin/mpirun -n 4 $HOME/.local/bin/lmp"
+#setenv ASE_LAMMPSRUN_COMMAND $ase_lmprun
+setenv LAMMPS_COMMAND $ase_lmprun
+
+prepend-path PATH $pylammps
+prepend-path PATH $pypascal
+prepend-path PATH $lammps_dir
+prepend-path PYTHONPATH $pylammps
+prepend-path PYTHONPATH $lamphet/lammps/python
+prepend-path LD_LIBRARY_PATH $lammps_dir
+
+module-whatis   "set PATH and PYTHONPATH to $pylammps
+                 set PATH to $pypascal
+                "
+
