@@ -1,0 +1,23 @@
+#%Module1.0
+
+proc ModulesHelp { } {
+    puts stderr "SIESTA 5.4.2: Hangang Intel ifx + Intel MPI + MKL."
+    puts stderr {SIESTABIN points to the installation root.}
+}
+
+module-whatis "SIESTA 5.4.2 (Hangang Intel MPI, MKL)"
+
+conflict siesta-bin
+
+module load xpmem
+module load libfabric
+module load craype-x86-turin
+module load intel/2025.3
+module load impi/2021.17
+
+set root [file join $env(HOME) opt siesta-5.4.2-intel]
+
+setenv SIESTABIN $root
+prepend-path PATH [file join $root bin]
+
+setenv I_MPI_PMI_LIBRARY /usr/lib64/libpmi2.so
