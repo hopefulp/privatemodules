@@ -16,13 +16,18 @@ puts stderr "\tPaths to siesta"
 set pysiesta            $module_source/pysiesta
 prepend-path PATH       $pysiesta
 prepend-path PYTHONPATH $pysiesta
-setenv PSF              $pysiesta/psf
-setenv FDF              $pysiesta/fdf
+setenv PSF              $pysiesta/ini/psf
+setenv FDF              $pysiesta/ini/fdf
+setenv INP              $pysiesta/ini/inp
 
 set siesta_home         $HOME/sciwares/siesta
 setenv SIESTA_HOME      $siesta_home
+set atm_home            $HOME/sciwares/atom
+setenv ATOM_HOME        $atm_home
+setenv ATOM_PROGRAM     $atm_home/atm
+set atm_util            $atm_home/Tutorial/Utils
+setenv ATOM_UTILS_DIR   $atm_util
 
-
-module-whatis   "set PATH and PYTHONPATH to $pysiesta and SIESTA_HOME
+module-whatis   "set PATH and PYTHONPATH to $pysiesta and SIESTA_HOME and ATOM_UTILS_DIR to $siesta_home and $atm_util
                 "
 

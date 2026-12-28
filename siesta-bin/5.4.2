@@ -1,0 +1,18 @@
+#%Module1.0
+
+proc ModulesHelp { } {
+    puts stderr "SIESTA 5.4.2: Intel classic + Intel MPI + sequential MKL."
+    puts stderr {SIESTABIN points to the installation root; executables are in $SIESTABIN/bin.}
+    puts stderr "Unload this module to restore the previous executable search path."
+}
+
+module-whatis "SIESTA 5.4.2 and utilities (Intel MPI; no Libxc, NetCDF or ELSI)"
+
+conflict siesta-bin
+prereq compiler/2023.1.0
+prereq mpi/2021.12.1
+prereq mkl/2023.1.0
+
+set root [file join $env(HOME) opt siesta-5.4.2]
+setenv SIESTABIN $root
+prepend-path PATH [file join $root bin]

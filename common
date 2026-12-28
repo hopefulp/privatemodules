@@ -10,16 +10,19 @@ puts stderr "\tPaths to LAMPHET, amp"
 }
 
 set pycommon $module_source/pycommon
+set pydata   $module_source/pydata
 set pypbs    $module_source/pypbs
-set myplot    $module_source/myplot
+set myplot   $module_source/myplot
 prepend-path PATH $pycommon
+prepend-path PATH $pydata
 prepend-path PATH $pypbs
 prepend-path PATH $myplot
 prepend-path PYTHONPATH $pycommon
+prepend-path PYTHONPATH $pydata
 prepend-path PYTHONPATH $pypbs
 prepend-path PYTHONPATH $myplot
 
-module-whatis   "set PATH and PYTHONPATH to $pycommon $pypbs
-                 set PATH to $pycommon $pypbs
+module-whatis   "set PATH and PYTHONPATH to $pycommon $pydata $pypbs $myplot
+                 set PATH to $pycommon $pydata $pypbs $myplot
                 "
 

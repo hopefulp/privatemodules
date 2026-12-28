@@ -1,0 +1,46 @@
+#%Module3.2.10
+
+set HOME $::env(HOME)
+
+source $HOME/privatemodules/mod_source
+
+proc ModulesHelp { } {
+
+puts stderr "\tPaths to pyvasp"
+}
+
+module-whatis   "Paths to pyvasp"
+
+set pyvasp          $module_source/pyvasp
+
+append-path PYTHONPATH $pyvasp
+append-path PATH    $pyvasp
+append-path PATH    $pyvasp/vtstscripts
+append-path PATH    $pyvasp/vasp
+append-path PATH    $pyvasp/vscript
+#append-path PATH $HOME/.local/bin/vasp.5.4.4
+
+set app     		/TGM/Apps    
+set vasp_home		/TGM/Apps/VASP
+set vasp_bin        $vasp_home/VASP_BIN/6.4.2/NORMAL
+
+setenv VASPHOME     $vasp_home
+setenv VASPBIN      $vasp_bin
+append-path PATH    $vasp_bin
+setenv VASPINI      $pyvasp/ini
+setenv VASPNPP      $pyvasp/POTCARfe
+setenv VASP_PP_PATH $pyvasp/POTCARfe
+setenv vasp_std     $vasp_bin/vasp.6.3.1.std.x
+setenv vasp         $vasp_bin/vasp.6.3.1.std.x
+setenv vasp_gam     $vasp_bin/vasp.6.3.1.gam.x
+setenv vasp_ncl     $vasp_bin/vasp.6.3.1.ncl.x
+setenv vasp_gpu     $vasp_bin/vasp.6.3.1.gpu.std.x
+setenv VASP_COMMAND "mpirun -np 4 $vasp_bin/vasp.6.3.1.std.x"
+### P4VASP
+set p4vasp          $HOME/sciwares/p4vasp
+set vaspkit         $HOME/sciwares/vaspkit.1.12
+append-path PATH    $p4vasp/bin
+append-path PATH    $vaspkit/bin
+
+
+
