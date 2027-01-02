@@ -1,0 +1,19 @@
+#%Module1.0
+
+module-whatis "MS-DFT 5.4.2 Hangang Intel + Cray MPICH"
+
+conflict siesta
+
+module load xpmem
+module load libfabric
+module load craype-x86-turin
+module load PrgEnv-intel
+module load cray-fftw
+
+set root [file join $env(HOME) opt msdft-5.4.2-intel]
+
+setenv SIESTABIN $root
+prepend-path PATH [file join $root bin]
+
+# Cray MPICH memory leak workaround
+#setenv MPICH_SMP_SINGLE_COPY_MODE NONE

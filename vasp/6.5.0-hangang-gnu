@@ -1,0 +1,23 @@
+#%Module1.0
+
+module-whatis "VASP 6.5.0 Hangang GNU + Cray MPICH"
+
+conflict vasp
+
+# Hangang GNU environment
+module load xpmem
+module load libfabric
+module load craype-x86-turin
+module load PrgEnv-gnu
+module load cray-fftw
+
+# VASP installation
+set root [file join $env(HOME) vasp.6.5.0]
+
+setenv VASP_HOME $root
+setenv VASP_BIN_DIR [file join $root bin_gnu]
+prepend-path PATH [file join $root bin_gnu]
+
+# KISTI recommended MPI environment
+setenv FI_CXI_RX_MATCH_MODE software
+setenv FI_MR_CACHE_MONITOR kdreg2
